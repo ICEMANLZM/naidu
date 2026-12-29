@@ -136,10 +136,11 @@ kbd{color:#f7eacd;background:#ffffff09;border-color:#948c9d67}
 #game.editing-keys #touch{z-index:6}
 #game.editing-keys #touch button,#game.editing-keys #joy{cursor:grab;border:2px dashed #ffe694;box-shadow:0 0 14px #ffd46a66}
 #game.editing-keys #touch button.selected,#game.editing-keys #joy.selected{border:2px solid #78fff2;box-shadow:0 0 18px #66fff0aa;background:#1a4b5ed9}
-#touch button{width:calc(var(--pad,62px) * var(--ks,1));height:calc(var(--pad,62px) * var(--ks,1));font-size:calc(clamp(19px,3cqw,29px) * var(--ks,1))}
+#touch button{width:calc(var(--pad,62px) * var(--ks,1));height:calc(var(--pad,62px) * var(--ks,1));font-size:calc(clamp(19px,3cqw,29px) * var(--ks,1));opacity:var(--ko,.75)}
 .joyWrap{display:flex;align-items:flex-end;pointer-events:none}
 #touch #joy{
  position:relative;display:block;flex-shrink:0;border-radius:50%;pointer-events:auto;touch-action:none;
+ opacity:var(--ko,.75);
  width:calc(var(--joy,108px) * var(--ks,1));height:calc(var(--joy,108px) * var(--ks,1));
  background:radial-gradient(circle at 50% 42%,#152b44cc,#081426d9 72%);
  border:1.5px solid #fff0ceb5;
@@ -173,9 +174,10 @@ kbd{color:#f7eacd;background:#ffffff09;border-color:#948c9d67}
  font-size:clamp(11px,1.25cqw,14px);color:var(--paper)
 }
 .keHint{color:#f5d593;font-weight:700;letter-spacing:.05em}
-.keSize{display:flex;align-items:center;gap:5px}
-#keyScale{width:clamp(76px,11cqw,130px);accent-color:#f0c473;cursor:pointer}
-#keyPct{min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums;color:#9cf7ee}
+.keLbl{color:#d8c9a8;font-size:.92em;white-space:nowrap}
+.keSize{display:flex;align-items:center;gap:4px}
+#keyScale,#keyOpacity{width:clamp(64px,9.5cqw,112px);accent-color:#f0c473;cursor:pointer}
+#keyPct,#keyOpPct{min-width:3em;text-align:center;font-variant-numeric:tabular-nums;color:#9cf7ee}
 #keyEditor button{padding:4px 10px;border-radius:6px;min-height:30px;font-size:inherit;font-weight:700}
 #keyDone{background:#ebc581;color:#182433;border-color:#ffe3a8}
 #keyDone:hover{background:#ffdda4}
@@ -247,7 +249,45 @@ body.handheld{height:var(--visibleH);overflow:hidden;overscroll-behavior:none;-w
 .handheld #chapters small{font-size:clamp(9px,1.85cqw,18px)}
 .handheld .actions button{min-height:44px;padding:5px 20px}
 .handheld .actions{gap:14px;margin-top:2.4cqw}
-.handheld #overlay{-webkit-backdrop-filter:blur(3px)}
+.handheld #overlay{-webkit-backdrop-filter:blur(3px);overflow-y:auto;padding:8px}
+.portrait.handheld #game.modal{container-type:normal}
+.portrait.handheld #overlay{
+ position:fixed;top:var(--safeT);right:var(--safeR);bottom:var(--safeB);left:var(--safeL);
+ z-index:20;padding:16px 12px;align-items:center;justify-content:center;
+ background:radial-gradient(ellipse at 50% 25%,#1b122ad9,#070b18f2)
+}
+.portrait.handheld #overlay .panel{
+ width:min(94%,420px);max-height:100%;overflow-y:auto;
+ padding:18px 14px 16px;border-radius:14px;
+ background:#0c1425e8;border:1px solid #e6c17f78;box-shadow:0 18px 46px #000a;
+ font-size:14px;line-height:1.5
+}
+.portrait.handheld #overlay #eyebrow{display:block;font-size:12px;letter-spacing:.28em}
+.portrait.handheld #overlay h2{font-size:34px;margin:4px 0 8px}
+.portrait.handheld #overlay #note{font-size:13px;margin-bottom:8px}
+.portrait.handheld #setup{max-width:100%;gap:12px;margin:10px 0 6px}
+.portrait.handheld .setupRow{gap:6px}
+.portrait.handheld .setupLabel{font-size:12px}
+.portrait.handheld .heroPick{gap:8px}
+.portrait.handheld .heroPick button{min-height:58px;padding:6px 8px;gap:6px;border-radius:10px}
+.portrait.handheld .heroPick img{width:46px;height:36px}
+.portrait.handheld .heroPick strong{font-size:18px}
+.portrait.handheld .heroPick small{font-size:11px;display:block}
+.portrait.handheld .setupSplit{flex-direction:column;align-items:stretch;gap:10px}
+.portrait.handheld .setupGroup{align-items:stretch;gap:6px}
+.portrait.handheld .diffPick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.portrait.handheld .diffPick button,.portrait.handheld #startSound{min-height:44px;font-size:13px;border-radius:8px;padding:6px 8px}
+.portrait.handheld #chapters{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+.portrait.handheld #chapters button{width:100%;flex-direction:row;align-items:center;text-align:left;gap:10px;padding:6px 10px 6px 6px;border-radius:10px}
+.portrait.handheld #chapters canvas{width:106px;height:53px;border-radius:6px;flex-shrink:0}
+.portrait.handheld #chapters strong{font-size:17px;margin:0}
+.portrait.handheld #chapters small{font-size:12px;margin:0 0 0 auto}
+.portrait.handheld #overlay .actions{flex-wrap:wrap;gap:10px;margin-top:14px}
+.portrait.handheld #overlay .actions button{flex:1 1 118px;min-height:46px;font-size:15px;border-radius:8px}
+.portrait.handheld #keyEditor{top:6px;width:96%;max-width:96%;padding:6px 8px;gap:5px 6px;font-size:12px}
+.portrait.handheld #keyEditor .keHint{display:none}
+.portrait.handheld #keyEditor button{min-height:34px;padding:3px 8px}
+.portrait.handheld #keyScale,.portrait.handheld #keyOpacity{width:70px}
 .handheld #stage{font-size:clamp(11px,2.14cqw,24px);width:27%;letter-spacing:.1em}
 .handheld .cash{font-size:clamp(13px,2.3cqw,25px)}
 .handheld .cash svg{min-width:14px;min-height:14px}
@@ -377,14 +417,22 @@ body.wide.portrait.handheld #box:fullscreen #game{width:min(calc(var(--safeW) - 
  <div class="joyWrap"><div id="joy" data-ctrl="Joy" role="group" aria-label="左手摇杆：左右移动，上推跳跃"><i class="ja ja-u"></i><i class="ja ja-l"></i><i class="ja ja-r"></i><span id="joyKnob"></span></div></div>
  <div><button data-key="KeyL" id="power" aria-label="绝技">绝</button><button data-key="KeyK" aria-label="闪避">闪</button><button data-key="KeyJ" aria-label="挥剑与防反">斩</button><button data-key="Space" aria-label="跳跃">跃</button></div>
  </div>
- <div id="keyEditor" hidden role="region" aria-label="键位位置与大小设置">
-  <span class="keHint">拖动按钮调位置</span>
+ <div id="keyEditor" hidden role="region" aria-label="键位位置、大小与透明度设置">
+  <span class="keHint">拖动调位置</span>
   <button id="keyTarget" type="button">全部键位</button>
   <div class="keSize">
+   <span class="keLbl">大小</span>
    <button id="keyMinus" type="button" aria-label="缩小键位">−</button>
    <input id="keyScale" type="range" min="70" max="145" step="5" value="100" aria-label="键位大小">
    <button id="keyPlus" type="button" aria-label="放大键位">＋</button>
    <span id="keyPct">100%</span>
+  </div>
+  <div class="keSize">
+   <span class="keLbl">透明</span>
+   <button id="keyOpMinus" type="button" aria-label="降低透明度">−</button>
+   <input id="keyOpacity" type="range" min="25" max="100" step="5" value="75" aria-label="键位透明度">
+   <button id="keyOpPlus" type="button" aria-label="提高透明度">＋</button>
+   <span id="keyOpPct">75%</span>
   </div>
   <button id="keyShowPad" type="button">触控键：自动</button>
   <button id="keyReset" type="button">重置</button>
@@ -2454,9 +2502,9 @@ window.addEventListener('pagehide',hide)
 window.addEventListener('blur',hide)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();else fitGame()})
 
-// Custom key & joystick position + size editor (accessible from Pause menu)
+// Custom key & joystick position + size + opacity editor (accessible from Pause menu)
 const KEY_STORE='naidu_keys_v2'
-let keyLayout={scale:1,sizes:{},pos:{},showPad:false}
+let keyLayout={scale:1,opacity:.75,sizes:{},pos:{},showPad:false}
 let keyTargetMode='all',selectedKey='Joy',draggingKey=null,dragPid=null
 function ctrlList(){return Array.from(pad.querySelectorAll('[data-key],[data-ctrl]'))}
 function ctrlId(el){return el.dataset.key||el.dataset.ctrl}
@@ -2468,6 +2516,7 @@ function loadKeyLayout(){
    if(d&&typeof d==='object'){
     keyLayout={
      scale:clamp(Number(d.scale)||1,.7,1.45),
+     opacity:clamp(d.opacity!==undefined?Number(d.opacity):.75,.25,1),
      sizes:d.sizes&&typeof d.sizes==='object'?d.sizes:{},
      pos:d.pos&&typeof d.pos==='object'?d.pos:{},
      showPad:!!d.showPad
@@ -2479,7 +2528,9 @@ function loadKeyLayout(){
 function saveKeyLayout(){try{localStorage.setItem(KEY_STORE,JSON.stringify(keyLayout))}catch(err){}}
 function applyKeyLayout(){
  const hasPos=Object.keys(keyLayout.pos).length>0
+ const op=clamp(keyLayout.opacity!==undefined?Number(keyLayout.opacity):.75,.25,1)
  pad.classList.toggle('custom-keys',hasPos)
+ pad.style.setProperty('--ko',String(op))
  $('game').classList.toggle('show-pad',!!keyLayout.showPad)
  for(const el of ctrlList()){
   const k=ctrlId(el)
@@ -2500,6 +2551,8 @@ function syncKeyEditorUI(){
  const cur=keyTargetMode==='one'&&keyLayout.sizes[selectedKey]!==undefined?keyLayout.sizes[selectedKey]:keyLayout.scale
  const pct=Math.round(clamp(cur,.7,1.45)*100)
  $('keyScale').value=String(pct);$('keyPct').textContent=pct+'%'
+ const opPct=Math.round(clamp(keyLayout.opacity!==undefined?keyLayout.opacity:.75,.25,1)*100)
+ $('keyOpacity').value=String(opPct);$('keyOpPct').textContent=opPct+'%'
  const labelMap={Joy:'摇杆',KeyL:'绝',KeyK:'闪',KeyJ:hero?'唱':'斩',Space:'跃'}
  $('keyTarget').textContent=keyTargetMode==='all'?'范围：全部键位':'单键：'+(labelMap[selectedKey]||selectedKey)
  $('keyShowPad').textContent=keyLayout.showPad?'触控键：常显':'触控键：自动'
@@ -2521,6 +2574,10 @@ function setKeyScalePct(pct){
  const s=clamp(pct,70,145)/100
  if(keyTargetMode==='all'){keyLayout.scale=s;keyLayout.sizes={}}
  else keyLayout.sizes[selectedKey]=s
+ applyKeyLayout()
+}
+function setKeyOpacityPct(pct){
+ keyLayout.opacity=clamp(pct,25,100)/100
  applyKeyLayout()
 }
 function openKeyEditor(){
@@ -2589,9 +2646,12 @@ $('keyTarget').onclick=()=>{keyTargetMode=keyTargetMode==='all'?'one':'all';appl
 $('keyScale').oninput=e=>setKeyScalePct(Number(e.target.value))
 $('keyMinus').onclick=()=>setKeyScalePct(Number($('keyScale').value)-10)
 $('keyPlus').onclick=()=>setKeyScalePct(Number($('keyScale').value)+10)
+$('keyOpacity').oninput=e=>setKeyOpacityPct(Number(e.target.value))
+$('keyOpMinus').onclick=()=>setKeyOpacityPct(Number($('keyOpacity').value)-10)
+$('keyOpPlus').onclick=()=>setKeyOpacityPct(Number($('keyOpacity').value)+10)
 $('keyShowPad').onclick=()=>{keyLayout.showPad=!keyLayout.showPad;applyKeyLayout()}
 $('keyReset').onclick=()=>{
- keyLayout={scale:1,sizes:{},pos:{},showPad:false}
+ keyLayout={scale:1,opacity:.75,sizes:{},pos:{},showPad:false}
  try{localStorage.removeItem(KEY_STORE)}catch(err){}
  applyKeyLayout();sound('coin')
 }
