@@ -131,15 +131,39 @@ kbd{color:#f7eacd;background:#ffffff09;border-color:#948c9d67}
 #game.editing-keys #touch,#game.show-pad #touch{
  position:absolute;display:flex;align-items:flex-end;justify-content:space-between;
  pointer-events:none;z-index:2;bottom:clamp(10px,2.4cqw,28px);left:2.4%;right:2.4%;
- --pad:clamp(46px,7.5cqw,78px);--gap:clamp(6px,1.2cqw,14px)
+ --pad:clamp(46px,7.5cqw,78px);--joy:clamp(92px,14.5cqw,138px);--gap:clamp(6px,1.2cqw,14px)
 }
 #game.editing-keys #touch{z-index:6}
-#game.editing-keys #touch button{cursor:grab;border:2px dashed #ffe694;box-shadow:0 0 14px #ffd46a66}
-#game.editing-keys #touch button.selected{border:2px solid #78fff2;box-shadow:0 0 18px #66fff0aa;background:#1a4b5ed9}
+#game.editing-keys #touch button,#game.editing-keys #joy{cursor:grab;border:2px dashed #ffe694;box-shadow:0 0 14px #ffd46a66}
+#game.editing-keys #touch button.selected,#game.editing-keys #joy.selected{border:2px solid #78fff2;box-shadow:0 0 18px #66fff0aa;background:#1a4b5ed9}
 #touch button{width:calc(var(--pad,62px) * var(--ks,1));height:calc(var(--pad,62px) * var(--ks,1));font-size:calc(clamp(19px,3cqw,29px) * var(--ks,1))}
+.joyWrap{display:flex;align-items:flex-end;pointer-events:none}
+#joy{
+ position:relative;flex-shrink:0;border-radius:50%;pointer-events:auto;touch-action:none;
+ width:calc(var(--joy,108px) * var(--ks,1));height:calc(var(--joy,108px) * var(--ks,1));
+ background:radial-gradient(circle at 50% 42%,#152b44cc,#081426d9 72%);
+ border:1.5px solid #fff0ceb5;
+ box-shadow:inset 0 2px 6px #fff3cf33,inset 0 -4px 8px #04091480,0 4px 16px #05081859
+}
+#joy:before{content:"";position:absolute;top:14%;right:14%;bottom:14%;left:14%;border-radius:50%;border:1px dashed #e6c68847;pointer-events:none}
+#joyKnob{
+ position:absolute;top:50%;left:50%;width:44%;height:44%;border-radius:50%;pointer-events:none;
+ transform:translate(-50%,-50%) translate(var(--jx,0px),var(--jy,0px));
+ background:radial-gradient(circle at 35% 30%,#fff6d6,#e5b56c 65%,#9e6331);
+ border:1.5px solid #fff3cf;box-shadow:0 3px 10px #00000080,inset 0 1px 2px #ffffffb0;
+ transition:box-shadow .12s,background .12s
+}
+#joy.active #joyKnob{background:radial-gradient(circle at 35% 30%,#ffffff,#84f7ea 55%,#278d99);box-shadow:0 0 14px #7cf7ea99,0 3px 10px #00000080}
+.ja{position:absolute;width:0;height:0;pointer-events:none;opacity:.52;transition:opacity .1s}
+.ja-u{top:8%;left:50%;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid #ffe5a6}
+.ja-l{left:8%;top:50%;transform:translateY(-50%);border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:7px solid #ffe5a6}
+.ja-r{right:8%;top:50%;transform:translateY(-50%);border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid #ffe5a6}
+#joy.ju .ja-u{opacity:1;border-bottom-color:#7cfff2}
+#joy.jl .ja-l{opacity:1;border-right-color:#7cfff2}
+#joy.jr .ja-r{opacity:1;border-left-color:#7cfff2}
 #touch.custom-keys{display:block!important;left:0!important;right:0!important;top:0!important;bottom:0!important;height:auto!important}
 #touch.custom-keys>div{display:contents!important}
-#touch.custom-keys button{position:absolute!important;left:calc(var(--kx) * 100%);top:calc(var(--ky) * 100%);transform:translate(-50%,-50%);margin:0}
+#touch.custom-keys button,#touch.custom-keys #joy{position:absolute!important;left:calc(var(--kx) * 100%);top:calc(var(--ky) * 100%);transform:translate(-50%,-50%);margin:0}
 #touch.custom-keys button.press{transform:translate(-50%,-50%) scale(.94)}
 #keyEditor{
  position:absolute;top:2.4%;left:50%;transform:translateX(-50%);z-index:7;
@@ -197,7 +221,7 @@ body.handheld{height:var(--visibleH);overflow:hidden;overscroll-behavior:none;-w
 .handheld #touch{
  position:absolute;display:flex;align-items:flex-end;justify-content:space-between;
  pointer-events:none;z-index:2;bottom:clamp(8px,2cqw,26px);left:2%;right:2%;
- --pad:clamp(46px,8.5cqw,84px);--gap:clamp(6px,1.3cqw,15px)
+ --pad:clamp(46px,8.5cqw,84px);--joy:clamp(88px,14.5cqw,138px);--gap:clamp(6px,1.3cqw,15px)
 }
 #touch div{display:flex;gap:var(--gap);align-items:flex-end;pointer-events:none}
 #touch button,#quick button{
@@ -241,12 +265,11 @@ body.handheld.portrait #box{
 .portrait.handheld .badge{font-size:clamp(16px,3.8vw,20px)}
 .portrait.handheld .badge img{width:48px;height:38px}
 .portrait.handheld #touch{
- --pad:var(--padP);left:2%;right:2%;top:calc(100% + clamp(13px,2.6vh,28px));height:calc(2 * var(--pad) + 10px);bottom:auto;
+ --pad:var(--padP);--joy:clamp(88px,calc(var(--padP) * 1.92),144px);left:2%;right:2%;top:calc(100% + clamp(13px,2.6vh,28px));height:calc(2 * var(--pad) + 10px);bottom:auto;
  align-items:center;--gap:clamp(7px,2.5vw,18px)
 }
 .portrait.handheld #touch div:last-child{display:grid;grid-template-columns:repeat(2,var(--pad));gap:10px var(--gap)}
 .portrait.handheld #touch button{font-size:clamp(21px,5.4vw,30px)}
-.portrait.handheld #touch div:first-child button{width:calc(var(--pad) * 1.08 * var(--ks,1));height:calc(var(--pad) * 1.08 * var(--ks,1))}
 .portrait.handheld #tip{bottom:6%}
 .portrait.handheld #special{top:14%}
 .portrait.handheld #hearts{min-width:74px}
@@ -311,7 +334,7 @@ body.wide.portrait.handheld #box:fullscreen #game{width:min(calc(var(--safeW) - 
  .portrait.handheld #again{display:none}
  .portrait.handheld header{justify-content:space-between}
  .portrait.handheld #touch div:last-child{display:flex}
- .portrait.handheld #touch{height:50px;--gap:4px;--pad:clamp(36px,14vw,46px);top:calc(100% + 10px);left:0;right:0}
+ .portrait.handheld #touch{height:58px;--gap:4px;--pad:clamp(36px,14vw,46px);--joy:clamp(58px,16vw,68px);top:calc(100% + 10px);left:0;right:0}
 }
 
 </style>
@@ -351,7 +374,7 @@ body.wide.portrait.handheld #box:fullscreen #game{width:min(calc(var(--safeW) - 
  <button id="touchPause" aria-label="暂停"></button>
  </div>
  <div id="touch">
- <div><button data-key="KeyA" aria-label="向左"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button><button data-key="KeyD" aria-label="向右"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
+ <div class="joyWrap"><div id="joy" data-ctrl="Joy" role="group" aria-label="左手摇杆：左右移动，上推跳跃"><i class="ja ja-u"></i><i class="ja ja-l"></i><i class="ja ja-r"></i><span id="joyKnob"></span></div></div>
  <div><button data-key="KeyL" id="power" aria-label="绝技">绝</button><button data-key="KeyK" aria-label="闪避">闪</button><button data-key="KeyJ" aria-label="挥剑与防反">斩</button><button data-key="Space" aria-label="跳跃">跃</button></div>
  </div>
  <div id="keyEditor" hidden role="region" aria-label="键位位置与大小设置">
@@ -374,7 +397,7 @@ body.wide.portrait.handheld #box:fullscreen #game{width:min(calc(var(--safeW) - 
    <span class="setupLabel">选择角色（开局锁定）</span>
    <div class="heroPick">
     <button id="pickFrog" aria-pressed="true" type="button"><img alt=""><div><strong>奶蛙</strong><small>冷酷剑客 · 近战高伤</small></div></button>
-    <button id="pickMouse" aria-pressed="false" type="button"><img alt=""><div><strong>奶鼠</strong><small>星音歌手 · 远程追踪</small></div></button>
+    <button id="pickMouse" aria-pressed="false" type="button"><img alt=""><div><strong>奶鼠</strong><small>星音歌手 · 远程滑翔</small></div></button>
    </div>
   </div>
   <div class="setupRow setupSplit">
@@ -509,7 +532,7 @@ let celebrateTimer=0,celebratePulse=0,portal=null,partner=null
 const names=['奶蛙','奶鼠'],arts=['斩月','星音回响'],done=new Set(),seen=new Set()
 function atkKeyText(){return document.body.classList.contains('handheld')?(hero?'点按「唱」':'点按「斩」'):'点按 J'}
 function dashKeyText(){return document.body.classList.contains('handheld')?'点「闪」':'按 K'}
-function clearInput(){owners.clear();inputs.clear();jumpQ=atkQ=dashQ=0;document.querySelectorAll('.press').forEach(b=>b.classList.remove('press'))}
+function clearInput(){owners.clear();inputs.clear();jumpQ=atkQ=dashQ=0;if(typeof resetJoy==='function')resetJoy();document.querySelectorAll('.press').forEach(b=>b.classList.remove('press'))}
 function popup(x,y,text,color='#ffe98a'){popups.push({x,y,text,color,t:.78,max:.78})}
 function press(k){
  if(!['play','ready'].includes(mode)||held(k)||celebrateTimer>0)return
@@ -1004,12 +1027,11 @@ function shotVector(x,y,face,prefer=null){
 }
 function sing(big){
  const a=actor,x=a.x+14*a.face,y=a.y-25
- const lock=shotVector(x,y,a.face)
- const theta=lock?Math.atan2(lock.y-y,lock.x-x):a.face===1?0:PI
- // Lightly trimmed Mouse range (note ~234px, chord ~365px) with faster fire cadence
+ // No auto-aim / lock-on: Mouse fires straight ahead (ultimate fans forward)
+ const theta=a.face===1?0:PI
  for(const offset of big?[-.32,-.16,0,.16,.32]:[0]){
   bolts.push({x,y,type:big?'chord':'note',life:big?.94:.60,vx:cos(theta+offset)*390,vy:sin(theta+offset)*390,
-   r:big?12:7.5,damage:big?1.5:1,lock,hit:new Set(),pierce:big||a.combo===3})
+   r:big?12:7.5,damage:big?1.5:1,lock:null,hit:new Set(),pierce:big||a.combo===3})
  }
  if(enabled&&audioCtx){
   const ctx=audioCtx,t=ctx.currentTime,g=ctx.createGain(),o=ctx.createOscillator()
@@ -1787,14 +1809,6 @@ function scenery(){
   }
  }
  local(-camera,-camY)
- if(level===2&&boss&&!defeated){
-  for(const [idx,[nx,ny]] of birdNodes.entries()){
-   const active=boss.targetNode===idx
-   C.save();C.strokeStyle=active?'#ffe88e88':'#8ce6ff3b';C.lineWidth=active?1.8:1.1
-   C.beginPath();C.arc(nx,ny,active?26+sin(tm*5)*3:20,0,tau);C.stroke()
-   C.restore()
-  }
- }
  for(const p of surfaces){
   if(p.end<camera-35||p.x>camera+W+40||p.y>camY+H+40||p.y<camY-165)continue
   if(p.crumble&&p.crumbleState==='gone'){
@@ -2305,8 +2319,8 @@ window.addEventListener('keydown',e=>{
  if([...jumps,'KeyA','KeyD','ArrowLeft','ArrowRight','KeyJ','KeyK','KeyL','ShiftLeft'].includes(e.code)){e.preventDefault();if(!e.repeat)beginInput('key:'+e.code,e.code)}
 })
 
-// Track each finger and each keyboard key separately. A released finger only
-// releases the action when no other input is holding it.
+// Track each finger, joystick axis, and keyboard key separately.
+// A released input only clears the action when no other input is holding it.
 const owners=new Map()
 function endInput(id){
  const k=owners.get(id)
@@ -2323,17 +2337,47 @@ function beginInput(id,k){
  const button=document.querySelector('[data-key="'+k+'"]')
  if(button)button.classList.add('press')
 }
-function slide(id,x,y){
- if(mode==='layout')return
- const heldKey=owners.get(id)
- if(heldKey!=='KeyA'&&heldKey!=='KeyD')return
- const el=document.elementFromPoint(x,y),btn=el&&el.closest?el.closest('[data-key]'):null
- const target=btn?btn.dataset.key:null
- if(target==='KeyA'||target==='KeyD')beginInput(id,target)
-}
 window.addEventListener('keyup',e=>endInput('key:'+e.code))
-const pad=$('touch')
+const pad=$('touch'),joyEl=$('joy'),joyKnob=$('joyKnob')
 const nativeTouches='ontouchstart' in window||!window.PointerEvent
+
+// Left-hand Virtual Joystick (Left / Right movement + Up-pull to Jump / Double-Jump / Glide)
+let joyId=null,joyCx=0,joyCy=0,joyR=40,joyDir='',joyJump=false
+function resetJoy(){
+ joyId=null;joyDir='';joyJump=false
+ endInput('joy:move');endInput('joy:jump')
+ if(joyKnob){joyKnob.style.setProperty('--jx','0px');joyKnob.style.setProperty('--jy','0px')}
+ if(joyEl)joyEl.classList.remove('active','jl','jr','ju')
+}
+function updateJoyAt(cx,cy){
+ if(!joyEl||!joyKnob||mode==='layout')return
+ const dx=cx-joyCx,dy=cy-joyCy,dist=Math.hypot(dx,dy)
+ const kx=dist>joyR?dx*joyR/dist:dx,ky=dist>joyR?dy*joyR/dist:dy
+ joyKnob.style.setProperty('--jx',kx.toFixed(1)+'px')
+ joyKnob.style.setProperty('--jy',ky.toFixed(1)+'px')
+ // Horizontal Left/Right deadzone (22% of radius)
+ const nextDir=dx<-joyR*.22?'KeyA':dx>joyR*.22?'KeyD':''
+ if(nextDir!==joyDir){
+  if(nextDir)beginInput('joy:move',nextDir)
+  else endInput('joy:move')
+  joyDir=nextDir
+ }
+ // Upward tilt triggers Jump / Glide with clean hysteresis (ON at -48%, OFF at -30%)
+ if(!joyJump&&dy<-joyR*.48){joyJump=true;beginInput('joy:jump','Space')}
+ else if(joyJump&&dy>-joyR*.30){joyJump=false;endInput('joy:jump')}
+ joyEl.classList.add('active')
+ joyEl.classList.toggle('jl',joyDir==='KeyA')
+ joyEl.classList.toggle('jr',joyDir==='KeyD')
+ joyEl.classList.toggle('ju',joyJump)
+}
+function startJoy(id,cx,cy){
+ if(mode==='layout'||!['play','ready'].includes(mode)||celebrateTimer>0)return
+ const r=joyEl.getBoundingClientRect()
+ if(r.width<1)return
+ joyId=id;joyCx=r.left+r.width/2;joyCy=r.top+r.height/2;joyR=r.width*.38
+ updateJoyAt(cx,cy)
+}
+
 if(nativeTouches){
  const onTouch=e=>{
   if(mode==='layout')return
@@ -2341,14 +2385,32 @@ if(nativeTouches){
   for(let i=0;i<e.changedTouches.length;i++){
    const t=e.changedTouches[i],id='t:'+t.identifier
    if(e.type==='touchstart'){
+    if(joyEl&&t.target&&(t.target===joyEl||joyEl.contains(t.target))){
+     if(joyId===null)startJoy(id,t.clientX,t.clientY)
+     continue
+    }
     const btn=t.target&&t.target.closest?t.target.closest('[data-key]'):null
     const k=btn?btn.dataset.key:null
     if(k)beginInput(id,k)
-   }else if(e.type==='touchmove')slide(id,t.clientX,t.clientY)
-   else endInput(id)
+   }else if(e.type==='touchmove'){
+    if(id===joyId)updateJoyAt(t.clientX,t.clientY)
+   }else{
+    if(id===joyId)resetJoy()
+    else endInput(id)
+   }
   }
  }
  for(const type of ['touchstart','touchmove','touchend','touchcancel'])pad.addEventListener(type,onTouch,{passive:false})
+}
+if(joyEl){
+ joyEl.onpointerdown=e=>{
+  if(mode==='layout')return
+  if(e.pointerType==='touch'&&nativeTouches)return
+  e.preventDefault()
+  try{joyEl.setPointerCapture(e.pointerId)}catch(err){}
+  startJoy('p:'+e.pointerId,e.clientX,e.clientY)
+ }
+ joyEl.onlostpointercapture=e=>{if(joyId==='p:'+e.pointerId)resetJoy()}
 }
 for(const btn of document.querySelectorAll('[data-key]')){
  btn.onpointerdown=e=>{
@@ -2360,23 +2422,30 @@ for(const btn of document.querySelectorAll('[data-key]')){
  }
  btn.onlostpointercapture=e=>endInput('p:'+e.pointerId)
 }
-window.addEventListener('pointermove',e=>slide('p:'+e.pointerId,e.clientX,e.clientY))
-for(const k of ['pointerup','pointercancel'])window.addEventListener(k,e=>endInput('p:'+e.pointerId))
-$('box').addEventListener('contextmenu',e=>{if(e.target.closest('button'))e.preventDefault()})
+window.addEventListener('pointermove',e=>{
+ if(mode!=='layout'&&joyId==='p:'+e.pointerId)updateJoyAt(e.clientX,e.clientY)
+})
+for(const k of ['pointerup','pointercancel'])window.addEventListener(k,e=>{
+ if(joyId==='p:'+e.pointerId)resetJoy()
+ else endInput('p:'+e.pointerId)
+})
+$('box').addEventListener('contextmenu',e=>{if(e.target.closest('button')||e.target.closest('#joy'))e.preventDefault()})
 for(const type of ['pointerdown','touchstart','keydown','click'])document.addEventListener(type,wakeAudio,{capture:true,passive:true})
 function hide(){
  clearInput()
  if(mode==='play')menu('pause')
- if(enabled&&audioCtx&&audioCtx.state==='running')audioCtx.suspend().catch(()=>{})
+ if(enabled&&audioCtx&&audioCtx.state==='running')audioCtx.suspend().catch(function(){})
 }
 window.addEventListener('pagehide',hide)
 window.addEventListener('blur',hide)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();else fitGame()})
 
-// Custom key position & size editor (accessible from Pause menu)
-const KEY_STORE='naidu_keys_v1'
+// Custom key & joystick position + size editor (accessible from Pause menu)
+const KEY_STORE='naidu_keys_v2'
 let keyLayout={scale:1,sizes:{},pos:{},showPad:false}
-let keyTargetMode='all',selectedKey='KeyJ',draggingKey=null,dragPid=null
+let keyTargetMode='all',selectedKey='Joy',draggingKey=null,dragPid=null
+function ctrlList(){return Array.from(pad.querySelectorAll('[data-key],[data-ctrl]'))}
+function ctrlId(el){return el.dataset.key||el.dataset.ctrl}
 function loadKeyLayout(){
  try{
   const raw=localStorage.getItem(KEY_STORE)
@@ -2398,18 +2467,18 @@ function applyKeyLayout(){
  const hasPos=Object.keys(keyLayout.pos).length>0
  pad.classList.toggle('custom-keys',hasPos)
  $('game').classList.toggle('show-pad',!!keyLayout.showPad)
- for(const btn of pad.querySelectorAll('[data-key]')){
-  const k=btn.dataset.key
+ for(const el of ctrlList()){
+  const k=ctrlId(el)
   const rawSize=keyLayout.sizes[k]!==undefined?keyLayout.sizes[k]:keyLayout.scale
   const ks=clamp(Number(rawSize)||1,.7,1.45)
-  btn.style.setProperty('--ks',String(ks))
+  el.style.setProperty('--ks',String(ks))
   if(hasPos&&Array.isArray(keyLayout.pos[k])){
-   btn.style.setProperty('--kx',String(keyLayout.pos[k][0]))
-   btn.style.setProperty('--ky',String(keyLayout.pos[k][1]))
+   el.style.setProperty('--kx',String(keyLayout.pos[k][0]))
+   el.style.setProperty('--ky',String(keyLayout.pos[k][1]))
   }else{
-   btn.style.removeProperty('--kx');btn.style.removeProperty('--ky')
+   el.style.removeProperty('--kx');el.style.removeProperty('--ky')
   }
-  btn.classList.toggle('selected',mode==='layout'&&keyTargetMode==='one'&&selectedKey===k)
+  el.classList.toggle('selected',mode==='layout'&&keyTargetMode==='one'&&selectedKey===k)
  }
  syncKeyEditorUI()
 }
@@ -2417,7 +2486,7 @@ function syncKeyEditorUI(){
  const cur=keyTargetMode==='one'&&keyLayout.sizes[selectedKey]!==undefined?keyLayout.sizes[selectedKey]:keyLayout.scale
  const pct=Math.round(clamp(cur,.7,1.45)*100)
  $('keyScale').value=String(pct);$('keyPct').textContent=pct+'%'
- const labelMap={KeyA:'左',KeyD:'右',KeyL:'绝',KeyK:'闪',KeyJ:hero?'唱':'斩',Space:'跃'}
+ const labelMap={Joy:'摇杆',KeyL:'绝',KeyK:'闪',KeyJ:hero?'唱':'斩',Space:'跃'}
  $('keyTarget').textContent=keyTargetMode==='all'?'范围：全部键位':'单键：'+(labelMap[selectedKey]||selectedKey)
  $('keyShowPad').textContent=keyLayout.showPad?'触控键：常显':'触控键：自动'
 }
@@ -2425,11 +2494,11 @@ function snapshotDefaultPositions(){
  if(Object.keys(keyLayout.pos).length)return
  const gr=$('game').getBoundingClientRect()
  if(gr.width<1||gr.height<1)return
- for(const btn of pad.querySelectorAll('[data-key]')){
-  const br=btn.getBoundingClientRect()
+ for(const el of ctrlList()){
+  const br=el.getBoundingClientRect()
   if(br.width<1)continue
-  keyLayout.pos[btn.dataset.key]=[
-   clamp((br.left+br.width/2-gr.left)/gr.width,.06,.94),
+  keyLayout.pos[ctrlId(el)]=[
+   clamp((br.left+br.width/2-gr.left)/gr.width,.08,.94),
    clamp((br.top+br.height/2-gr.top)/gr.height,.18,.94)
   ]
  }
@@ -2462,26 +2531,26 @@ function moveDraggedKey(clientX,clientY){
  if(gr.width<1||gr.height<1)return
  const br=$('box').getBoundingClientRect()
  const maxY=document.body.classList.contains('portrait')&&document.body.classList.contains('handheld')
-  ?Math.max(1,(br.bottom-gr.top-26)/gr.height):.94
- const kx=clamp((clientX-gr.left)/gr.width,.06,.94)
+  ?Math.max(1,(br.bottom-gr.top-26)/gr.height):.92
+ const kx=clamp((clientX-gr.left)/gr.width,.08,.94)
  const ky=clamp((clientY-gr.top)/gr.height,.18,maxY)
  keyLayout.pos[draggingKey]=[Number(kx.toFixed(4)),Number(ky.toFixed(4))]
  applyKeyLayout()
 }
-for(const btn of pad.querySelectorAll('[data-key]')){
- btn.addEventListener('pointerdown',e=>{
+for(const el of ctrlList()){
+ el.addEventListener('pointerdown',e=>{
   if(mode!=='layout')return
   e.preventDefault();e.stopPropagation()
-  selectedKey=btn.dataset.key;draggingKey=selectedKey;dragPid=e.pointerId
+  selectedKey=ctrlId(el);draggingKey=selectedKey;dragPid=e.pointerId
   snapshotDefaultPositions()
-  try{btn.setPointerCapture(e.pointerId)}catch(err){}
+  try{el.setPointerCapture(e.pointerId)}catch(err){}
   applyKeyLayout()
  })
- btn.addEventListener('touchstart',e=>{
+ el.addEventListener('touchstart',e=>{
   if(mode!=='layout'||!nativeTouches)return
   e.preventDefault();e.stopPropagation()
   const t=e.changedTouches[0]
-  selectedKey=btn.dataset.key;draggingKey=selectedKey;dragPid='t:'+t.identifier
+  selectedKey=ctrlId(el);draggingKey=selectedKey;dragPid='t:'+t.identifier
   snapshotDefaultPositions();applyKeyLayout()
  },{passive:false})
 }
