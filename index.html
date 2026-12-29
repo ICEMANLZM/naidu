@@ -138,8 +138,8 @@ kbd{color:#f7eacd;background:#ffffff09;border-color:#948c9d67}
 #game.editing-keys #touch button.selected,#game.editing-keys #joy.selected{border:2px solid #78fff2;box-shadow:0 0 18px #66fff0aa;background:#1a4b5ed9}
 #touch button{width:calc(var(--pad,62px) * var(--ks,1));height:calc(var(--pad,62px) * var(--ks,1));font-size:calc(clamp(19px,3cqw,29px) * var(--ks,1))}
 .joyWrap{display:flex;align-items:flex-end;pointer-events:none}
-#joy{
- position:relative;flex-shrink:0;border-radius:50%;pointer-events:auto;touch-action:none;
+#touch #joy{
+ position:relative;display:block;flex-shrink:0;border-radius:50%;pointer-events:auto;touch-action:none;
  width:calc(var(--joy,108px) * var(--ks,1));height:calc(var(--joy,108px) * var(--ks,1));
  background:radial-gradient(circle at 50% 42%,#152b44cc,#081426d9 72%);
  border:1.5px solid #fff0ceb5;
@@ -223,7 +223,7 @@ body.handheld{height:var(--visibleH);overflow:hidden;overscroll-behavior:none;-w
  pointer-events:none;z-index:2;bottom:clamp(8px,2cqw,26px);left:2%;right:2%;
  --pad:clamp(46px,8.5cqw,84px);--joy:clamp(88px,14.5cqw,138px);--gap:clamp(6px,1.3cqw,15px)
 }
-#touch div{display:flex;gap:var(--gap);align-items:flex-end;pointer-events:none}
+#touch>div{display:flex;gap:var(--gap);align-items:flex-end;pointer-events:none}
 #touch button,#quick button{
  border:1px solid #fff0ceba;border-radius:50%;font:700 clamp(19px,3cqw,29px) var(--title);
  background:#0b1c32ba;color:#fff4d8;pointer-events:auto;touch-action:none;
@@ -2379,28 +2379,42 @@ function startJoy(id,cx,cy){
 }
 
 if(nativeTouches){
- const onTouch=e=>{
+ const onTouchStart=e=>{
   if(mode==='layout')return
   if(e.cancelable)e.preventDefault()
   for(let i=0;i<e.changedTouches.length;i++){
    const t=e.changedTouches[i],id='t:'+t.identifier
-   if(e.type==='touchstart'){
-    if(joyEl&&t.target&&(t.target===joyEl||joyEl.contains(t.target))){
-     if(joyId===null)startJoy(id,t.clientX,t.clientY)
-     continue
-    }
-    const btn=t.target&&t.target.closest?t.target.closest('[data-key]'):null
-    const k=btn?btn.dataset.key:null
-    if(k)beginInput(id,k)
-   }else if(e.type==='touchmove'){
-    if(id===joyId)updateJoyAt(t.clientX,t.clientY)
-   }else{
-    if(id===joyId)resetJoy()
-    else endInput(id)
+   if(joyEl&&t.target&&(t.target===joyEl||joyEl.contains(t.target))){
+    if(joyId===null)startJoy(id,t.clientX,t.clientY)
+    continue
+   }
+   const btn=t.target&&t.target.closest?t.target.closest('[data-key]'):null
+   const k=btn?btn.dataset.key:null
+   if(k)beginInput(id,k)
+  }
+ }
+ const onTouchMove=e=>{
+  if(mode==='layout'||joyId===null)return
+  for(let i=0;i<e.changedTouches.length;i++){
+   const t=e.changedTouches[i]
+   if('t:'+t.identifier===joyId){
+    if(e.cancelable)e.preventDefault()
+    updateJoyAt(t.clientX,t.clientY)
    }
   }
  }
- for(const type of ['touchstart','touchmove','touchend','touchcancel'])pad.addEventListener(type,onTouch,{passive:false})
+ const onTouchEnd=e=>{
+  if(mode==='layout')return
+  for(let i=0;i<e.changedTouches.length;i++){
+   const id='t:'+e.changedTouches[i].identifier
+   if(id===joyId)resetJoy()
+   else endInput(id)
+  }
+ }
+ pad.addEventListener('touchstart',onTouchStart,{passive:false})
+ window.addEventListener('touchmove',onTouchMove,{passive:false})
+ window.addEventListener('touchend',onTouchEnd,{passive:false})
+ window.addEventListener('touchcancel',onTouchEnd,{passive:false})
 }
 if(joyEl){
  joyEl.onpointerdown=e=>{
@@ -2540,6 +2554,7 @@ function moveDraggedKey(clientX,clientY){
 for(const el of ctrlList()){
  el.addEventListener('pointerdown',e=>{
   if(mode!=='layout')return
+  if(e.pointerType==='touch'&&nativeTouches)return
   e.preventDefault();e.stopPropagation()
   selectedKey=ctrlId(el);draggingKey=selectedKey;dragPid=e.pointerId
   snapshotDefaultPositions()
@@ -2561,12 +2576,11 @@ for(const ev of ['pointerup','pointercancel'])window.addEventListener(ev,e=>{
  if(mode==='layout'&&dragPid===e.pointerId){draggingKey=null;dragPid=null}
 })
 if(nativeTouches){
- pad.addEventListener('touchmove',e=>{
+ window.addEventListener('touchmove',e=>{
   if(mode!=='layout'||!draggingKey)return
-  e.preventDefault()
-  for(const t of e.changedTouches)if(dragPid==='t:'+t.identifier)moveDraggedKey(t.clientX,t.clientY)
+  for(const t of e.changedTouches)if(dragPid==='t:'+t.identifier){if(e.cancelable)e.preventDefault();moveDraggedKey(t.clientX,t.clientY)}
  },{passive:false})
- for(const ev of ['touchend','touchcancel'])pad.addEventListener(ev,e=>{
+ for(const ev of ['touchend','touchcancel'])window.addEventListener(ev,e=>{
   if(mode!=='layout')return
   for(const t of e.changedTouches)if(dragPid==='t:'+t.identifier){draggingKey=null;dragPid=null}
  },{passive:false})
